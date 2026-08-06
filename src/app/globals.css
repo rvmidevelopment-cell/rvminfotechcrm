@@ -1,0 +1,737 @@
+@import "tailwindcss";
+
+/* ==========================================
+   RVM Infotech CRM — Design System
+   Dark-theme enterprise SaaS palette
+   ========================================== */
+
+:root {
+  color-scheme: dark;
+  --backdrop: rgba(0, 0, 0, 0.75);
+  /* Core Palette */
+  --background: #0a0b10;
+  --background-secondary: #111320;
+  --background-tertiary: #181a2a;
+  --surface: #1c1f32;
+  --surface-hover: #252842;
+  --surface-active: #2e3252;
+
+  /* Border */
+  --border: #2a2d44;
+  --border-hover: #3d4166;
+  --border-focus: #6366f1;
+
+  /* Text */
+  --foreground: #f1f5f9;
+  --foreground-secondary: #94a3b8;
+  --foreground-muted: #64748b;
+
+  /* Accent — Indigo */
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-muted: rgba(99, 102, 241, 0.15);
+  --accent-foreground: #ffffff;
+
+  /* Status Colors */
+  --success: #22c55e;
+  --success-muted: rgba(34, 197, 94, 0.15);
+  --warning: #f59e0b;
+  --warning-muted: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-muted: rgba(239, 68, 68, 0.15);
+  --info: #3b82f6;
+  --info-muted: rgba(59, 130, 246, 0.15);
+
+  /* Sidebar */
+  --sidebar-bg: #0d0e16;
+  --sidebar-hover: #181a2a;
+  --sidebar-active: #1e2038;
+  --sidebar-border: #1a1c2e;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+
+  /* Header */
+  --header-height: 64px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+}
+
+/* ==========================================
+   Light Theme
+   ========================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+  --backdrop: rgba(15, 23, 42, 0.35);
+  /* Core Palette */
+  --background: #f8f9fc;
+  --background-secondary: #ffffff;
+  --background-tertiary: #f1f3f8;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f8;
+  --surface-active: #e8eaf0;
+
+  /* Border */
+  --border: #e2e4eb;
+  --border-hover: #c7c9d4;
+  --border-focus: #6366f1;
+
+  /* Text */
+  --foreground: #0f172a;
+  --foreground-secondary: #475569;
+  --foreground-muted: #94a3b8;
+
+  /* Accent — Indigo */
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-muted: rgba(99, 102, 241, 0.1);
+  --accent-foreground: #ffffff;
+
+  /* Status Colors */
+  --success: #16a34a;
+  --success-muted: rgba(22, 163, 74, 0.1);
+  --warning: #d97706;
+  --warning-muted: rgba(217, 119, 6, 0.1);
+  --danger: #dc2626;
+  --danger-muted: rgba(220, 38, 38, 0.1);
+  --info: #2563eb;
+  --info-muted: rgba(37, 99, 235, 0.1);
+
+  /* Sidebar */
+  --sidebar-bg: #ffffff;
+  --sidebar-hover: #f1f3f8;
+  --sidebar-active: #eef0f6;
+  --sidebar-border: #e2e4eb;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-focus: var(--border-focus);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-danger: var(--danger);
+  --color-danger-muted: var(--danger-muted);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --spacing-sidebar-width: var(--sidebar-width);
+  --spacing-sidebar-collapsed-width: var(--sidebar-collapsed-width);
+  --spacing-header-height: var(--header-height);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ==========================================
+   Base Styles
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, "Inter", system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   Selection
+   ========================================== */
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* ==========================================
+   Focus Ring
+   ========================================== */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Utility Classes
+   ========================================== */
+
+.glass {
+  background: rgba(28, 31, 50, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glass-subtle {
+  background: rgba(28, 31, 50, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), #a78bfa, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ==========================================
+   Animations
+   ========================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Stagger delays for list load animations */
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 160ms; }
+.stagger-5 { animation-delay: 200ms; }
+
+/* Micro-interaction helpers */
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px) scale(1.01) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================
+   Clerk Component Overrides — Dynamic Theme
+   Covers: sign-in, sign-up, user button,
+   popover, modals, and all portaled elements
+   ========================================== */
+
+/* Universal approach: force colors using variables for all Clerk elements */
+.cl-rootBox,
+.cl-userButtonPopoverRootBox,
+.cl-userButtonPopoverCard,
+.cl-modalContent,
+.cl-profilePage,
+.cl-userPreview {
+  --cl-chassis-background: var(--surface) !important;
+  --cl-chassis-foreground: var(--foreground) !important;
+}
+
+/* Force all text inside ANY Clerk-rendered element to follow theme */
+.cl-rootBox *,
+.cl-userButtonPopoverRootBox *,
+.cl-userButtonPopoverCard *,
+.cl-modalContent *,
+.cl-profilePage *,
+.cl-userPreview * {
+  color: var(--foreground) !important;
+}
+
+/* Specific color for secondary text */
+.cl-headerSubtitle,
+.cl-userPreviewSecondaryIdentifier,
+.cl-footerActionText,
+.cl-formFieldInfoText,
+.cl-formFieldHintText,
+.cl-identityPreviewSecondaryIdentifier {
+  color: var(--foreground-secondary) !important;
+}
+
+/* Card / panel backgrounds */
+.cl-card,
+.cl-userButtonPopoverCard,
+.cl-modalContent,
+.cl-profilePage {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Footer area */
+.cl-footer {
+  background: transparent !important;
+}
+
+.cl-footerAction span {
+  color: var(--foreground-secondary) !important;
+}
+
+.cl-footerAction a {
+  color: var(--accent) !important;
+}
+
+.cl-footerAction a:hover {
+  color: var(--accent-hover) !important;
+}
+
+/* Social buttons */
+.cl-socialButtonsBlockButton {
+  background: var(--background-secondary) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--border-hover) !important;
+}
+
+/* Divider */
+.cl-dividerLine {
+  background: var(--border) !important;
+}
+
+.cl-dividerText {
+  color: var(--foreground-muted) !important;
+}
+
+/* Input fields */
+.cl-formFieldInput,
+.cl-formFieldInput input,
+.cl-formFieldInput textarea,
+.cl-otpCodeFieldInput,
+.cl-otpCodeFieldInput input,
+.cl-rootBox input,
+.cl-rootBox textarea {
+  background: var(--background-secondary) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+.cl-formFieldInput::placeholder,
+.cl-formFieldInput input::placeholder,
+.cl-otpCodeFieldInput::placeholder,
+.cl-otpCodeFieldInput input::placeholder,
+.cl-rootBox input::placeholder {
+  color: var(--foreground-muted) !important;
+}
+
+.cl-formFieldInput:focus,
+.cl-formFieldInput input:focus,
+.cl-otpCodeFieldInput:focus,
+.cl-otpCodeFieldInput input:focus,
+.cl-rootBox input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px var(--accent-muted) !important;
+}
+
+/* Primary button */
+.cl-formButtonPrimary {
+  background: var(--accent) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* Error / Success text */
+.cl-formFieldErrorText,
+.cl-formFieldErrorText span {
+  color: var(--danger) !important;
+}
+
+.cl-formFieldSuccessText,
+.cl-formFieldSuccessText span {
+  color: var(--success) !important;
+}
+
+/* User Button Popover Specifics */
+.cl-userButtonPopoverActionButton {
+  color: var(--foreground) !important;
+}
+
+.cl-userButtonPopoverActionButton svg {
+  color: var(--foreground-secondary) !important;
+}
+
+.cl-userButtonPopoverActionButton:hover {
+  background: var(--surface-hover) !important;
+}
+
+.cl-userButtonPopoverActions {
+  border-top: 1px solid var(--border) !important;
+}
+
+/* User info section in popover */
+.cl-userPreviewMainIdentifier {
+  color: var(--foreground) !important;
+  font-weight: 700 !important;
+}
+
+.cl-userPreviewSecondaryIdentifier {
+  color: var(--foreground-secondary) !important;
+}
+
+/* "Secured by Clerk" — hide or dim */
+.cl-internal-b7uh4d,
+.cl-userButtonPopoverFooter,
+.cl-userButtonPopoverFooter * {
+  color: var(--foreground-muted) !important;
+  opacity: 0.5;
+}
+
+/* Modal and Profile Page specific resets */
+.cl-navbar {
+  border-right: 1px solid var(--border) !important;
+}
+
+.cl-navbarButton {
+  color: var(--foreground-secondary) !important;
+}
+
+.cl-navbarButton:hover {
+  background: var(--surface-hover) !important;
+}
+
+.cl-navbarButton[data-active="true"] {
+  background: var(--accent-muted) !important;
+  color: var(--accent) !important;
+}
+
+.cl-scrollBox {
+  background: var(--surface) !important;
+}
+
+/* Light theme scrollbar adjustment */
+[data-theme="light"] * {
+  scrollbar-color: var(--border-hover) transparent;
+}
+
+/* Explicit overrides for Clerk OTP Code verification inputs */
+.cl-otpCodeFieldInputs {
+  gap: 8px !important;
+  justify-content: center !important;
+}
+
+/* Moved to the end of the file for cascade priority */
+
+/* ==========================================
+   Sleek Enterprise $2000 UI Design System
+   Covers form fields, buttons, scrollbars,
+   cards, and glow transitions
+   ========================================== */
+
+/* Modernized Global Form Fields (excluding Clerk components and transparent background inputs) */
+input:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent):not([name^="code-"]):not([id^="code-"]):not([maxlength="1"]):not([maxlength="6"]):not([name="code"]):not([class*="otp"]):not([class*="cl-otpCodeFieldInput"]):not([class*="cl-otpCodeFieldInputs"]), 
+select:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent), 
+textarea:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent) {
+  background-color: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--foreground) !important;
+  padding: 11px 16px !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+input:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent):not([name^="code-"]):not([id^="code-"]):not([maxlength="1"]):not([maxlength="6"]):not([name="code"]):not([class*="otp"]):not([class*="cl-otpCodeFieldInput"]):not([class*="cl-otpCodeFieldInputs"]):focus, 
+select:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent):focus, 
+textarea:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent):focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 0 3px var(--accent-muted), 0 8px 16px -4px rgba(0, 0, 0, 0.1) !important;
+  background-color: var(--background-secondary) !important;
+  outline: none !important;
+}
+
+input:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent):not([name^="code-"]):not([id^="code-"]):not([maxlength="1"]):not([maxlength="6"]):not([name="code"]):not([class*="otp"]):not([class*="cl-otpCodeFieldInput"]):not([class*="cl-otpCodeFieldInputs"])::placeholder, 
+textarea:not([class^="cl-"]):not([class*=" cl-"]):not(.bg-transparent)::placeholder {
+  color: var(--foreground-muted) !important;
+}
+
+/* Form Label Adjustments (excluding Clerk components) */
+label:not([class^="cl-"]):not([class*=" cl-"]) {
+  display: block !important;
+  color: var(--foreground-secondary) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-size: 10px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Luminous $2000 Primary Buttons */
+button[type="submit"], .btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%) !important;
+  background-size: 200% auto !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  border-radius: 12px !important;
+  padding: 11px 26px !important;
+  border: none !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+}
+
+button[type="submit"]:hover, .btn-primary:hover {
+  background-position: right center !important; /* smooth gradient shift */
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45) !important;
+}
+
+button[type="submit"]:active, .btn-primary:active {
+  transform: translateY(0) !important;
+  scale: 0.98 !important;
+}
+
+/* Premium Modal styling */
+.modal-glow {
+  background: var(--surface) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-lg), var(--shadow-glow) !important;
+}
+
+/* Cancel / secondary modal button (excluding Clerk components) */
+button[type="button"]:not([class^="cl-"]):not([class*=" cl-"]) {
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  transition: all 0.2s ease !important;
+}
+
+/* ==========================================
+   Smooth $2000 Micro-animations & Transitions
+   ========================================== */
+
+/* Universal Card Hover Transitions */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.04) !important;
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Fluid responsive navigation hover effects */
+nav a {
+  transition: all 0.2s ease !important;
+}
+
+nav a:hover {
+  transform: translateX(3px) !important;
+}
+
+/* Sidebar toggle icon spin micro-animation */
+button svg {
+  transition: transform 0.2s ease-in-out !important;
+}
+button:hover svg {
+  transform: scale(1.08) !important;
+}
+
+/* Exclude inputs with transparent background class from global heavy styling */
+input.bg-transparent,
+textarea.bg-transparent,
+select.bg-transparent {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+input.bg-transparent:focus,
+textarea.bg-transparent:focus,
+select.bg-transparent:focus {
+  box-shadow: none !important;
+}
+
+/* Remove boxy card containers inside Clerk User Profile Modal to achieve a clean, sleek, unified design */
+.cl-profilePage .cl-card,
+.cl-profilePage .cl-userProfile-card {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.cl-profilePage {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Make sure modal content matches the sleek dark-theme surface variable */
+.cl-modalContent {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Guarantee Clerk OTP inputs are styled properly and not overwritten by global input styles */
+.cl-otpCodeFieldInput,
+.cl-otpCodeFieldInput input,
+input.cl-otpCodeFieldInput,
+.cl-rootBox.cl-rootBox .cl-otpCodeFieldInputs.cl-otpCodeFieldInputs input,
+.cl-rootBox.cl-rootBox input[name^="code-"],
+.cl-rootBox.cl-rootBox input[id^="code-"],
+.cl-otpCodeFieldInputs input,
+input[name^="code-"],
+input[id^="code-"],
+input[name="code"],
+input[class*="otp"],
+input[class*="cl-otpCodeFieldInput"],
+input[class*="cl-otpCodeFieldInputs"],
+input[maxlength="1"],
+input[maxlength="6"] {
+  background-color: var(--background-secondary) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  width: 44px !important;
+  height: 48px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  line-height: 48px !important;
+}
+
+
+
+
+
+
